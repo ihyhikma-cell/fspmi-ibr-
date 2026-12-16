@@ -1,0 +1,3559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUK SPAI FSPMI PT. INDO BHARAT RAYON - Portal & Advokasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E11D48;
+            --primary-dark: #BE123C;
+            --primary-soft: #FFF1F2;
+            --dark-surface: #0F172A;
+            --dark-card: #1E293B;
+            --bg-body: #F1F5F9;
+            --card-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --wa-green: #10B981;
+            --wa-dark: #059669;
+            --accent-amber: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .icon-sm {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ================= MODERN SPLASH SCREEN ================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, #3B0712 0%, #090D16 70%, #030508 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s, transform 0.7s;
+        }
+
+        #splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        .splash-flag-only {
+            padding: 14px 28px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #E11D48 0%, #9F1239 100%);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 20px 45px rgba(225, 29, 72, 0.45), inset 0 1px 1px rgba(255,255,255,0.3);
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: scale(0.75) translateY(15px);
+            animation: badgePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+        }
+
+        .fspmi-flag-text {
+            color: #FFFFFF;
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.1;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .splash-title {
+            color: #FFFFFF;
+            font-size: clamp(0.92rem, 4.1vw, 1.65rem);
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: slideUpFade 0.8s ease-out 0.35s forwards;
+            background: linear-gradient(to right, #FFFFFF 40%, #FDA4AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .splash-subtitle {
+            color: #94A3B8;
+            font-size: clamp(0.72rem, 2.4vw, 0.88rem);
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            opacity: 0;
+            animation: slideUpFade 0.8s ease-out 0.55s forwards;
+        }
+
+        .splash-loader-wrap {
+            width: min(240px, 70vw);
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 32px;
+            opacity: 0;
+            animation: fadeInSimple 0.5s ease 0.75s forwards;
+        }
+
+        .splash-loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #E11D48, #FB7185);
+            box-shadow: 0 0 12px #E11D48;
+            border-radius: 99px;
+            animation: loadProgress 2.1s cubic-bezier(0.4, 0, 0.2, 1) 0.75s forwards;
+        }
+
+        @keyframes badgePop {
+            0% { opacity: 0; transform: scale(0.75) translateY(15px); }
+            75% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInSimple {
+            to { opacity: 1; }
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            60% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* ================= AUTO-HIDE HEADER ================= */
+        header {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            padding: 1rem 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+            transform: translateY(0);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+
+        header.header-hidden {
+            transform: translateY(-100%);
+            opacity: 0.95;
+            pointer-events: none;
+        }
+
+        .header-container {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .brand-text h1 {
+            font-size: clamp(0.8rem, 3.7vw, 1.2rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            white-space: nowrap;
+            letter-spacing: 0.4px;
+            background: linear-gradient(90deg, #FFFFFF 0%, #FECDD3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 0.76rem;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .header-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-komando {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #E2E8F0;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 6px 12px;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge-admin-active {
+            background: rgba(16, 185, 129, 0.18);
+            color: #6EE7B7;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #FB7185;
+            box-shadow: 0 0 8px #FB7185;
+        }
+
+        .badge-admin-active .pulse-dot {
+            background: #34D399;
+            box-shadow: 0 0 8px #34D399;
+        }
+
+        .btn-admin-header {
+            background: rgba(245, 158, 11, 0.16);
+            color: #FDE68A;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-admin-header:hover {
+            background: rgba(245, 158, 11, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .btn-daftar-header {
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-daftar-header:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .btn-hotline-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-hotline-header:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.5);
+        }
+
+        /* ================= ADMIN MODAL ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            padding: 16px;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .btn-close-modal {
+            background: #F1F5F9;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .modal-error {
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: #BE123C;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .modal-error.show {
+            display: block;
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .container {
+            max-width: 1060px;
+            margin: 22px auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 275px 1fr;
+            gap: 22px;
+        }
+
+        /* Left Column: Berita Acara (di luar & di atas Kanal Komunikasi) + Kanal Komunikasi */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: fit-content;
+        }
+
+        /* ================= BERITA ACARA SLIDE (DI ATAS KANAL KOMUNIKASI) ================= */
+        .berita-acara-box {
+            background: var(--card-bg);
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .berita-acara-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .berita-acara-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .berita-acara-title svg {
+            color: var(--primary);
+            width: 15px;
+            height: 15px;
+        }
+
+        .berita-slide-counter {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            padding: 2px 8px;
+            border-radius: 99px;
+        }
+
+        .slide-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0F172A;
+            border: 1px solid var(--border);
+        }
+
+        .slide-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .kronologi-modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .slide-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.7);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .slide-nav-btn:hover {
+            background: var(--primary);
+        }
+
+        .slide-nav-btn.prev {
+            left: 8px;
+        }
+
+        .slide-nav-btn.next {
+            right: 8px;
+        }
+
+        .berita-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .berita-views-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 99px;
+        }
+
+        .btn-share-admin {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid #FECDD3;
+            background: #FFF1F2;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share-admin.show {
+            display: inline-flex;
+        }
+
+        .btn-share-admin:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .berita-share-feedback {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+            font-size: 0.74rem;
+            font-weight: 600;
+            display: none;
+            word-break: break-all;
+        }
+
+        .berita-share-feedback.show {
+            display: block;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .slide-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 99px;
+            border: none;
+            background: #CBD5E1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slide-dot.active {
+            width: 18px;
+            background: var(--primary);
+        }
+
+        .slide-admin-controls {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            display: none;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .slide-admin-controls.show {
+            display: flex;
+        }
+
+        .btn-slide-mini {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-slide-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-slide-mini.danger {
+            background: #FFF1F2;
+            border-color: #FECDD3;
+            color: #BE123C;
+        }
+
+        /* Modern Sidebar */
+        .sidebar {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding: 0 8px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .category-list li {
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-list li:hover {
+            background: #F8FAFC;
+            color: var(--primary);
+        }
+
+        .category-list li.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .category-list li.daftar-item {
+            margin-top: 10px;
+            background: #FFF1F2;
+            color: var(--primary-dark);
+            border: 1px solid #FECDD3;
+        }
+
+        .category-list li.daftar-item.active,
+        .category-list li.daftar-item:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .category-list li.struktur-item {
+            margin-top: 6px;
+            background: #F8FAFC;
+            color: #0F172A;
+            border: 1px solid var(--border);
+        }
+
+        .category-list li.struktur-item svg {
+            color: var(--primary);
+        }
+
+        .category-list li.struktur-item.active,
+        .category-list li.struktur-item:hover {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border-color: #FECDD3;
+        }
+
+        .category-list li.advokasi-item {
+            margin-top: 6px;
+            background: #0F172A;
+            color: #F8FAFC;
+            border: 1px solid #1E293B;
+        }
+
+        .category-list li.advokasi-item svg {
+            color: #FB7185;
+        }
+
+        .category-list li.advokasi-item.active,
+        .category-list li.advokasi-item:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .category-list li.advokasi-item.active svg,
+        .category-list li.advokasi-item:hover svg {
+            color: #FFFFFF;
+        }
+
+        /* Main Area */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* ================= SECTION PANELS ================= */
+        .section-panel {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-panel.active {
+            display: flex;
+        }
+
+        .hero-banner-dark {
+            background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .hero-banner-crimson {
+            background: linear-gradient(145deg, #881337 0%, #0F172A 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(136, 19, 55, 0.18);
+        }
+
+        .banner-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .banner-title svg {
+            color: #FDA4AF;
+            width: 24px;
+            height: 24px;
+        }
+
+        .hero-banner-dark p,
+        .hero-banner-crimson p {
+            font-size: 0.88rem;
+            color: #E2E8F0;
+            margin-bottom: 0;
+        }
+
+        .benefit-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .benefit-chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ================= STRUKTUR ORGANISASI PANEL ================= */
+        .org-section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .btn-edit-org {
+            background: #FFF1F2;
+            color: var(--primary-dark);
+            border: 1px solid #FECDD3;
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit-org.show {
+            display: inline-flex;
+        }
+
+        .btn-edit-org:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .org-edit-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-bottom: 14px;
+        }
+
+        .org-edit-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .org-core-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .org-core-card {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .org-core-position {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .org-core-person {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .org-bidang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+        }
+
+        .org-bidang-card {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .org-bidang-name {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .org-bidang-people {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .advokasi-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit-kontak-admin {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit-kontak-admin.show {
+            display: inline-flex;
+        }
+
+        .btn-edit-kontak-admin:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .kontak-edit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .kontak-edit-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kontak-edit-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .pic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .pic-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pic-card h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .pic-card span {
+            display: block;
+            font-size: 0.78rem;
+            color: #94A3B8;
+            margin-top: 2px;
+        }
+
+        .pic-num {
+            font-size: 0.8rem;
+            color: #FECDD3;
+            font-weight: 700;
+            margin-top: 6px;
+            user-select: all;
+        }
+
+        .pic-btn-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-wa-direct {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--wa-green);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-wa-direct:hover {
+            background: var(--wa-dark);
+        }
+
+        .btn-num-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #E2E8F0;
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-num-copy:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .wa-feedback-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #064E3B;
+            font-size: 0.82rem;
+            display: none;
+        }
+
+        .wa-feedback-box.dark-mode {
+            color: #ECFDF5;
+        }
+
+        .wa-feedback-box.show {
+            display: block;
+        }
+
+        .card-modern {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-header-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+
+        .card-header-title svg {
+            color: var(--primary);
+        }
+
+        .privacy-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: #475569;
+            margin-bottom: 16px;
+            border-radius: 10px;
+        }
+
+        .privacy-note svg {
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-bottom: 14px;
+            font-size: 0.86rem;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 3px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 88px;
+            margin-bottom: 14px;
+        }
+
+        /* ================= MODERN PHOTO UPLOADER ================= */
+        .photo-upload-box {
+            border: 1.5px dashed #CBD5E1;
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .photo-upload-box:hover {
+            border-color: var(--primary);
+            background: #FFF1F2;
+        }
+
+        .photo-upload-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .photo-upload-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .photo-upload-trigger:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .photo-upload-trigger svg {
+            color: var(--primary);
+        }
+
+        .photo-meta-text {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .btn-remove-photo {
+            background: #FEE2E2;
+            color: #B91C1C;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-remove-photo:hover {
+            background: #FCA5A5;
+        }
+
+        .photo-preview-wrap {
+            margin-top: 12px;
+            display: none;
+            position: relative;
+        }
+
+        .photo-preview-wrap.show {
+            display: block;
+        }
+
+        .photo-preview-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        .post-photo-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .btn-group-action {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-wa-green {
+            background: var(--wa-green);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-wa-green:hover {
+            background: var(--wa-dark);
+        }
+
+        .btn-wa-submit {
+            background: var(--dark-surface);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-wa-submit:hover {
+            background: #1E293B;
+        }
+
+        .btn-copy-wa {
+            background: #E2E8F0;
+            color: var(--text-main);
+            border: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-copy-wa:hover {
+            background: #CBD5E1;
+        }
+
+        .ticket-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+
+        .reg-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--wa-green);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .ticket-id {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .reg-id {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--wa-dark);
+        }
+
+        .ticket-status {
+            background: #ECFDF5;
+            color: #059669;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        /* ================= THREAD DISKUSI MODERN ================= */
+        .post-card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            transition: box-shadow 0.2s;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0F172A, #334155);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .author-meta h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .author-meta span {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .post-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-category {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-delete-post {
+            background: #FFF1F2;
+            color: #BE123C;
+            border: 1px solid #FECDD3;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-delete-post:hover {
+            background: #E11D48;
+            color: #FFFFFF;
+            border-color: #E11D48;
+        }
+
+        .post-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .post-body {
+            font-size: 0.92rem;
+            color: #334155;
+            margin-bottom: 14px;
+            white-space: pre-line;
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 0.84rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #F1F5F9;
+            color: var(--primary);
+        }
+
+        .action-btn.liked {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .meta-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Kolom Komentar */
+        .comments-section {
+            margin-top: 14px;
+            background: #F8FAFC;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .comment-item {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.86rem;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-right: 6px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .comment-form input {
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            background: #FFFFFF;
+        }
+
+        .btn-small {
+            padding: 8px 14px;
+            font-size: 0.84rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Modern Splash Screen: Bendera FSPMI -->
+<div id="splash-screen">
+    <div class="splash-flag-only" aria-label="Bendera FSPMI">
+        <div class="fspmi-flag-text">FSPMI</div>
+    </div>
+    <div class="splash-title">PUK SPAI FSPMI PT. INDO BHARAT RAYON</div>
+    <div class="splash-subtitle">Solidaritas Tanpa Batas • Satu Komando</div>
+    <div class="splash-loader-wrap">
+        <div class="splash-loader-bar"></div>
+    </div>
+</div>
+
+<!-- Modal Login Khusus Admin -->
+<div id="adminModal" class="modal-backdrop" onclick="tutupModalAdmin(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Login Khusus Admin</h3>
+            <button type="button" class="btn-close-modal" onclick="tutupModalAdmin()">✕</button>
+        </div>
+        <p style="font-size:0.82rem; color:#64748B; margin-bottom:12px;">
+            Hanya Admin yang memiliki izin untuk menghapus postingan forum atau mengelola foto Berita Acara.
+        </p>
+        <div id="adminError" class="modal-error">Username atau password admin salah.</div>
+        <form id="adminLoginForm">
+            <label class="form-label" for="adminUser">Username Admin</label>
+            <input type="text" id="adminUser" placeholder="Masukkan username admin" style="margin-bottom:10px;" required>
+            <label class="form-label" for="adminPass">Password Admin</label>
+            <input type="password" id="adminPass" placeholder="Masukkan password admin" style="margin-bottom:14px;" required>
+            <button type="submit" class="btn-primary" style="width:100%;">Masuk sebagai Admin</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Kronologi Berita Acara (Khusus Admin) -->
+<div id="kronologiModal" class="modal-backdrop" onclick="tutupModalKronologi(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="kronologiModalTitle">Kronologi Berita Acara</h3>
+            <button type="button" class="btn-close-modal" onclick="tutupModalKronologi()">✕</button>
+        </div>
+        <p style="font-size:0.8rem; color:#64748B; margin-bottom:12px;">
+            Hanya Admin yang dapat membuat atau mengubah kronologi untuk slide Berita Acara ini.
+        </p>
+        <form id="kronologiForm" class="kronologi-modal-body">
+            <label class="form-label" for="kronologiJudulInput">Judul / Tanggal Berita Acara</label>
+            <input type="text" id="kronologiJudulInput" placeholder="Contoh: Rapat Koordinasi PKB - 15 Desember 2026" required>
+            <label class="form-label" for="kronologiIsiInput">Kronologi Berita Acara</label>
+            <textarea id="kronologiIsiInput" placeholder="Tuliskan kronologi lengkap berita acara di sini..." style="margin-bottom:4px; min-height:120px;" required></textarea>
+            <button type="submit" class="btn-primary" style="width:100%;">Simpan Kronologi</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Kontak Advokasi & Kesehatan (Khusus Admin) -->
+<div id="kontakModal" class="modal-backdrop" onclick="tutupModalKontak(event)">
+    <div class="modal-card" style="max-width: 460px;" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Edit Kontak Advokasi & Kesehatan</h3>
+            <button type="button" class="btn-close-modal" onclick="tutupModalKontak()">✕</button>
+        </div>
+        <p style="font-size:0.8rem; color:#64748B; margin-bottom:12px;">
+            Hanya Admin yang dapat mengubah nama dan nomor WhatsApp kontak Advokasi & Kesehatan.
+        </p>
+        <form id="kontakEditForm">
+            <div id="kontakEditFields" class="kontak-edit-list"></div>
+            <button type="submit" class="btn-primary" style="width:100%;">Simpan Perubahan Kontak</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Struktur Organisasi (Khusus Admin) -->
+<div id="strukturModal" class="modal-backdrop" onclick="tutupModalStruktur(event)">
+    <div class="modal-card" style="max-width: 480px;" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Edit Struktur Organisasi</h3>
+            <button type="button" class="btn-close-modal" onclick="tutupModalStruktur()">✕</button>
+        </div>
+        <p style="font-size:0.8rem; color:#64748B; margin-bottom:12px;">
+            Hanya Admin yang dapat mengubah nama Pengurus Inti dan Susunan Bidang.
+        </p>
+        <form id="strukturEditForm">
+            <div id="strukturEditFields" class="org-edit-grid"></div>
+            <button type="submit" class="btn-primary" style="width:100%;">Simpan Perubahan Struktur</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- Auto-Hide Header -->
+<header id="mainHeader">
+    <div class="header-container">
+        <div class="brand-text">
+            <h1>PUK SPAI FSPMI PT. INDO BHARAT RAYON</h1>
+            <p>Portal Komunikasi, Aspirasi & Advokasi Anggota</p>
+        </div>
+        <div class="header-actions">
+            <span id="statusKomandoBadge" class="badge-komando">
+                <span class="pulse-dot"></span>
+                Satu Komando
+            </span>
+            <div class="header-btn-group">
+                <button type="button" id="btnAdminToggle" class="btn-admin-header" onclick="handleAdminButton()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Login Admin
+                </button>
+                <button type="button" class="btn-daftar-header" onclick="openPendaftaran()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Daftar Anggota
+                </button>
+                <button type="button" class="btn-hotline-header" onclick="openAdvokasi()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Hotline Advokasi
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Kolom Kiri: Berita Acara (di luar & di atas Kanal Komunikasi) + Kanal Komunikasi -->
+    <div class="left-column">
+        <!-- Berita Acara Model Slide Foto di Atas Kanal Komunikasi -->
+        <section class="berita-acara-box" aria-label="Berita Acara">
+            <div class="berita-acara-header">
+                <div class="berita-acara-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>Berita Acara</span>
+                </div>
+                <span id="beritaSlideCounter" class="berita-slide-counter">1 / 1</span>
+            </div>
+
+            <div class="slide-stage">
+                <img id="beritaSlideImg" src="" alt="Slide Berita Acara">
+                <button type="button" class="slide-nav-btn prev" onclick="prevBeritaSlide()" aria-label="Slide sebelumnya">‹</button>
+                <button type="button" class="slide-nav-btn next" onclick="nextBeritaSlide()" aria-label="Slide berikutnya">›</button>
+            </div>
+
+            <div id="beritaSlideDots" class="slide-dots"></div>
+
+            <div class="berita-meta-bar">
+                <span id="beritaViewsCount" class="berita-views-badge">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>0 orang melihat</span>
+                </span>
+                <button type="button" id="btnShareBeritaAdmin" class="btn-share-admin" onclick="salinTautanBeritaAcara()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <span>Share Link</span>
+                </button>
+            </div>
+            <div id="beritaShareFeedback" class="berita-share-feedback"></div>
+
+            <div id="slideAdminControls" class="slide-admin-controls">
+                <label for="beritaSlideInput" class="btn-slide-mini" style="margin:0;">
+                    <span>+ Foto Slide</span>
+                </label>
+                <input type="file" id="beritaSlideInput" accept="image/*" style="display:none;" onchange="tambahSlideBerita(event)">
+                <button type="button" class="btn-slide-mini" onclick="bukaModalKronologi()">Kronologi</button>
+                <button type="button" class="btn-slide-mini danger" onclick="hapusSlideBeritaAktif()">Hapus Slide</button>
+            </div>
+        </section>
+
+        <!-- Sidebar Kanal Komunikasi -->
+        <aside class="sidebar">
+            <h3>Kanal Komunikasi</h3>
+            <ul class="category-list" id="categoryFilter">
+                <li class="active" data-cat="Semua">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Semua Topik</span>
+                </li>
+                <li data-cat="Info Pengurus">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Info Pengurus</span>
+                </li>
+                <li data-cat="Informasi Keuangan">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Informasi Keuangan</span>
+                </li>
+                <li data-cat="PKB & Kesejahteraan">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>PKB & Kesejahteraan</span>
+                </li>
+                <li data-cat="K3 & Lingkungan Kerja">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span>K3 & Lingkungan</span>
+                </li>
+                <li data-cat="Aspirasi Anggota">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Aspirasi Anggota</span>
+                </li>
+                <li data-cat="Solidaritas & Sosial">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Solidaritas & Sosial</span>
+                </li>
+                <li class="daftar-item" data-cat="PENDAFTARAN">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    <span>Pendaftaran Anggota</span>
+                </li>
+                <li class="struktur-item" data-cat="STRUKTUR">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Struktur Organisasi</span>
+                </li>
+                <li class="advokasi-item" data-cat="ADVOKASI">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Hotline Advokasi</span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+
+        <!-- ================= PANEL STRUKTUR ORGANISASI ================= -->
+        <section id="strukturSection" class="section-panel">
+            <div class="hero-banner-dark">
+                <div class="banner-title">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Struktur Organisasi PUK SPAI FSPMI PT. Indo Bharat Rayon
+                </div>
+                <p>Susunan pengurus inti dan bidang kerja PUK SPAI FSPMI PT. Indo Bharat Rayon dalam mengawal aspirasi, kesejahteraan, dan pembelaan anggota.</p>
+            </div>
+
+            <div class="card-modern">
+                <div class="org-section-top">
+                    <div class="card-header-title" style="margin-bottom:0;">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        Pengurus Inti
+                    </div>
+                    <button type="button" id="btnEditStruktur" class="btn-edit-org" onclick="bukaModalStruktur()">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Edit Struktur
+                    </button>
+                </div>
+                <div id="orgCoreGrid" class="org-core-grid"></div>
+
+                <div class="card-header-title" style="margin-top: 6px;">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    Susunan Bidang
+                </div>
+                <div id="orgBidangGrid" class="org-bidang-grid"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANEL PENDAFTARAN ANGGOTA BARU ================= -->
+        <section id="pendaftaranSection" class="section-panel">
+            <div class="hero-banner-crimson">
+                <div class="banner-title">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    Pendaftaran Anggota Baru FSPMI
+                </div>
+                <p>Bergabunglah bersama barisan perjuangan PUK SPAI FSPMI PT. Indo Bharat Rayon untuk perlindungan kerja, pengawalan PKB, dan solidaritas sesama pekerja.</p>
+                <div class="benefit-chips">
+                    <span class="benefit-chip">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pendampingan Hukum & Industrial
+                    </span>
+                    <span class="benefit-chip">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pengawalan Hak PKB
+                    </span>
+                    <span class="benefit-chip">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Solidaritas Kesehatan & Sosial
+                    </span>
+                </div>
+            </div>
+
+            <div class="card-modern">
+                <div class="card-header-title">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Formulir Registrasi Calon Anggota Baru
+                </div>
+                <div class="privacy-note">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <div><strong>Tujuan Pendaftaran:</strong> Data pendaftaran dikirim ke Sekjen <strong>Bakir</strong> (<strong>+62 857-5928-2917</strong>) dan dijaga kerahasiaannya oleh Pengurus PUK SPAI FSPMI PT. Indo Bharat Rayon.</div>
+                </div>
+
+                <form id="pendaftaranForm">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label" for="regNama">Nama Lengkap (Sesuai KTP / ID Card) *</label>
+                            <input type="text" id="regNama" placeholder="Contoh: Ahmad Fauzi" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="regNik">NIK / Nomor Induk Karyawan *</label>
+                            <input type="text" id="regNik" placeholder="Contoh: 123456" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label" for="regDept">Departemen / Bagian / Shift *</label>
+                            <input type="text" id="regDept" placeholder="Contoh: Spinning / Shift A" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="regStatus">Status Hubungan Kerja *</label>
+                            <select id="regStatus" required>
+                                <option value="">-- Pilih Status Kerja --</option>
+                                <option value="Karyawan Tetap (PKWTT)">Karyawan Tetap (PKWTT)</option>
+                                <option value="Karyawan Kontrak (PKWT)">Karyawan Kontrak (PKWT)</option>
+                                <option value="Outsourcing / Alih Daya">Outsourcing / Alih Daya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label" for="regWa">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="regWa" placeholder="Contoh: 0812xxxxxxxx" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="regMasuk">Tahun Mulai Kerja</label>
+                            <input type="text" id="regMasuk" placeholder="Contoh: 2023">
+                        </div>
+                    </div>
+
+                    <label class="form-label" for="regCatatan">Alamat Domisili / Catatan Tambahan (Opsional)</label>
+                    <textarea id="regCatatan" placeholder="Tuliskan alamat singkat atau keterangan tambahan jika diperlukan..."></textarea>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="regSetuju" required>
+                        <span>Dengan ini saya menyatakan bersedia mendaftarkan diri sebagai anggota <strong>PUK SPAI FSPMI PT. Indo Bharat Rayon</strong> serta mematuhi AD/ART organisasi.</span>
+                    </label>
+
+                    <div class="btn-group-action">
+                        <button type="submit" id="btnSimpanDaftar" class="btn-primary">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Simpan Pendaftaran
+                        </button>
+                        <button type="button" id="btnKirimWaDaftar" class="btn-wa-green" onclick="kirimPendaftaranWA()">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            Kirim ke WA Sekjen Bakir
+                        </button>
+                        <button type="button" id="btnSalinDaftar" class="btn-copy-wa" onclick="salinPendaftaran()">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Salin Data Pendaftaran
+                        </button>
+                    </div>
+                </form>
+
+                <div id="regFeedbackBox" class="wa-feedback-box"></div>
+            </div>
+
+            <div id="registrationsContainer"></div>
+        </section>
+
+        <!-- ================= PANEL HOTLINE ADVOKASI ================= -->
+        <section id="advokasiSection" class="section-panel">
+            <div class="hero-banner-dark">
+                <div class="advokasi-header-row">
+                    <div>
+                        <div class="banner-title">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Pusat Layanan Advokasi & Kesehatan
+                        </div>
+                        <p>Butuh pendampingan hubungan industrial, konsultasi PKB, atau layanan kesehatan? Hubungi kontak resmi PUK SPAI FSPMI PT. Indo Bharat Rayon di bawah ini.</p>
+                    </div>
+                    <button type="button" id="btnEditKontakAdvokasi" class="btn-edit-kontak-admin" onclick="bukaModalKontak()">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Edit Kontak
+                    </button>
+                </div>
+
+                <div id="advokasiPicGrid" class="pic-grid"></div>
+
+                <div id="waFeedbackBox" class="wa-feedback-box dark-mode"></div>
+            </div>
+
+            <div class="card-modern">
+                <div class="card-header-title">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Formulir Pengaduan & Layanan Kesehatan
+                </div>
+                <div class="privacy-note">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <div><strong>Jaminan Kerahasiaan:</strong> Laporan bersifat rahasia antara pelapor dan pengurus. Jika preview memblokir pembukaan WhatsApp otomatis, nomor & teks akan otomatis disalin agar bisa langsung ditempel ke aplikasi WhatsApp.</div>
+                </div>
+                <form id="advokasiForm">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="isAnonim" onchange="toggleAnonim()">
+                        <span>Kirim sebagai <strong>Anonim</strong> (Sembunyikan Nama & NIK)</span>
+                    </label>
+                    <div class="form-row">
+                        <input type="text" id="advNama" placeholder="Nama Lengkap & NIK" required>
+                        <input type="text" id="advDept" placeholder="Departemen / Bagian / Shift" required>
+                    </div>
+                    <div class="form-row">
+                        <select id="advKategori" required>
+                            <option value="">-- Pilih Jenis Layanan --</option>
+                            <option value="Advokasi - Pemanggilan HRD / Surat Peringatan (SP)">Advokasi: Pemanggilan HRD / SP</option>
+                            <option value="Advokasi - Ancaman PHK / Status Kerja">Advokasi: PHK / Status Kerja</option>
+                            <option value="Advokasi - Mutasi / Demosi Sepihak">Advokasi: Mutasi / Demosi</option>
+                            <option value="Advokasi - Upah, Lembur & Tunjangan">Advokasi: Upah, Lembur & Tunjangan</option>
+                            <option value="Kesehatan - BPJS / Sakit / Rawat Inap">Kesehatan: BPJS, Sakit & Rawat Inap</option>
+                            <option value="Pelanggaran PKB Lainnya">Pelanggaran PKB Lainnya</option>
+                        </select>
+                        <select id="advTujuanWa" required>
+                            <option value="auto">Tujuan WA: Otomatis Sesuai Kategori</option>
+                            <option value="imam">Tujuan WA: Imam (Advokasi)</option>
+                            <option value="wildan">Tujuan WA: Wildan (Kesehatan)</option>
+                            <option value="bagus">Tujuan WA: Bagus (Kesehatan)</option>
+                        </select>
+                    </div>
+                    <textarea id="advKronologi" placeholder="Tuliskan kronologi singkat kejadian atau keluhan kesehatan (tanggal, waktu, pihak terkait, dan kebutuhan pendampingan)..." required></textarea>
+                    
+                    <div class="btn-group-action">
+                        <button type="submit" class="btn-primary">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Simpan Tiket
+                        </button>
+                        <button type="button" class="btn-wa-submit" onclick="kirimKeWhatsApp()">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Kirim via WhatsApp
+                        </button>
+                        <button type="button" class="btn-copy-wa" onclick="salinPesanLaporan()">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Salin Teks Laporan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="ticketsContainer"></div>
+        </section>
+
+        <!-- ================= PANEL FORUM DISKUSI ================= -->
+        <div id="forumSection" style="display: flex; flex-direction: column; gap: 18px;">
+            <section class="card-modern">
+                <div class="card-header-title">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    Buat Topik / Sampaikan Aspirasi
+                </div>
+                <form id="postForm">
+                    <div class="form-row">
+                        <input type="text" id="authorName" placeholder="Nama / Inisial & Departemen (cth: Budi - Spinning)" required>
+                        <select id="postCategory" required>
+                            <option value="Aspirasi Anggota">Aspirasi Anggota</option>
+                            <option value="Info Pengurus">Info Pengurus</option>
+                            <option value="Informasi Keuangan">Informasi Keuangan</option>
+                            <option value="PKB & Kesejahteraan">PKB & Kesejahteraan</option>
+                            <option value="K3 & Lingkungan Kerja">K3 & Lingkungan Kerja</option>
+                            <option value="Solidaritas & Sosial">Solidaritas & Sosial</option>
+                        </select>
+                    </div>
+                    <input type="text" id="postTitle" placeholder="Judul Diskusi..." style="margin-bottom: 12px;" required>
+                    <textarea id="postContent" placeholder="Tuliskan detail informasi, pertanyaan, atau aspirasi Anda di sini..." required></textarea>
+
+                    <!-- Upload Foto dengan Ikon Modern -->
+                    <div class="photo-upload-box">
+                        <div class="photo-upload-top">
+                            <label for="postPhotoInput" class="photo-upload-trigger">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <span>Upload Foto</span>
+                            </label>
+                            <span id="postPhotoLabel" class="photo-meta-text">JPG, PNG, WEBP (Otomatis dikompres)</span>
+                            <button type="button" id="btnRemovePhoto" class="btn-remove-photo" style="display:none;" onclick="clearSelectedPhoto()">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                Hapus Foto
+                            </button>
+                        </div>
+                        <input type="file" id="postPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                        <div id="postPhotoPreviewWrap" class="photo-preview-wrap">
+                            <img id="postPhotoPreviewImg" class="photo-preview-img" alt="Pratinjau foto postingan">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Kirim ke Forum
+                    </button>
+                </form>
+            </section>
+
+            <!-- Daftar Thread -->
+            <div id="postsContainer"></div>
+        </div>
+
+    </main>
+</div>
+
+<footer>
+    &copy; 2026 PUK SPAI FSPMI PT. Indo Bharat Rayon - Purwakarta. Solidaritas Tanpa Batas.
+</footer>
+
+<script>
+    const DEFAULT_KONTAK_WA = {
+        bakir: {
+            nama: "Bakir (Sekjen)",
+            nomor: "6285759282917",
+            tampil: "+62 857-5928-2917",
+            roleLabel: "Sekjen",
+            deskripsi: "Pendaftaran Anggota"
+        },
+        imam: {
+            nama: "Imam",
+            nomor: "6282116190104",
+            tampil: "+62 821-1619-0104",
+            roleLabel: "WA Advokasi",
+            deskripsi: "Konsultasi SP, PHK, Bipartit & PKB"
+        },
+        wildan: {
+            nama: "Wildan",
+            nomor: "6281381764200",
+            tampil: "+62 813-8176-4200",
+            roleLabel: "WA Kesehatan",
+            deskripsi: "Layanan Kesehatan & BPJS"
+        },
+        bagus: {
+            nama: "Bagus",
+            nomor: "6285218847784",
+            tampil: "+62 852-1884-7784",
+            roleLabel: "WA Kesehatan",
+            deskripsi: "Layanan Kesehatan & BPJS"
+        }
+    };
+
+    function formatNomorTampil(rawNomor) {
+        const digits = String(rawNomor || '').replace(/\D/g, '');
+        if (!digits) return '';
+        let intl = digits;
+        if (intl.startsWith('0')) {
+            intl = '62' + intl.slice(1);
+        } else if (!intl.startsWith('62')) {
+            intl = '62' + intl;
+        }
+        const rest = intl.slice(2);
+        const groups = rest.match(/.{1,4}/g) || [rest];
+        return '+62 ' + groups.join('-');
+    }
+
+    function normalizeWaDigits(rawNomor) {
+        const digits = String(rawNomor || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0')) {
+            return '62' + digits.slice(1);
+        }
+        if (!digits.startsWith('62')) {
+            return '62' + digits;
+        }
+        return digits;
+    }
+
+    function loadKontakWa() {
+        const result = {
+            bakir: { ...DEFAULT_KONTAK_WA.bakir },
+            imam: { ...DEFAULT_KONTAK_WA.imam },
+            wildan: { ...DEFAULT_KONTAK_WA.wildan },
+            bagus: { ...DEFAULT_KONTAK_WA.bagus }
+        };
+        try {
+            const saved = JSON.parse(localStorage.getItem('fspmi_ibr_kontak_wa'));
+            if (saved && typeof saved === 'object') {
+                ['imam', 'wildan', 'bagus'].forEach(key => {
+                    if (saved[key] && typeof saved[key] === 'object') {
+                        const cleanName = String(saved[key].nama || '').trim() || DEFAULT_KONTAK_WA[key].nama;
+                        const cleanDigits = normalizeWaDigits(saved[key].nomor || DEFAULT_KONTAK_WA[key].nomor) || DEFAULT_KONTAK_WA[key].nomor;
+                        const cleanTampil = String(saved[key].tampil || '').trim() || formatNomorTampil(cleanDigits);
+                        result[key] = {
+                            ...DEFAULT_KONTAK_WA[key],
+                            nama: cleanName,
+                            nomor: cleanDigits,
+                            tampil: cleanTampil
+                        };
+                    }
+                });
+            }
+        } catch (e) {}
+        return result;
+    }
+
+    const KONTAK_WA = loadKontakWa();
+
+    function saveKontakWa() {
+        try {
+            localStorage.setItem('fspmi_ibr_kontak_wa', JSON.stringify({
+                imam: KONTAK_WA.imam,
+                wildan: KONTAK_WA.wildan,
+                bagus: KONTAK_WA.bagus
+            }));
+        } catch (e) {}
+    }
+
+    function syncTujuanSelectLabels() {
+        const sel = document.getElementById('advTujuanWa');
+        if (!sel) return;
+        const optImam = sel.querySelector('option[value="imam"]');
+        const optWildan = sel.querySelector('option[value="wildan"]');
+        const optBagus = sel.querySelector('option[value="bagus"]');
+        if (optImam) optImam.textContent = `Tujuan WA: ${KONTAK_WA.imam.nama} (Advokasi)`;
+        if (optWildan) optWildan.textContent = `Tujuan WA: ${KONTAK_WA.wildan.nama} (Kesehatan)`;
+        if (optBagus) optBagus.textContent = `Tujuan WA: ${KONTAK_WA.bagus.nama} (Kesehatan)`;
+    }
+
+    function renderKontakAdvokasi() {
+        const btnEdit = document.getElementById('btnEditKontakAdvokasi');
+        if (btnEdit) {
+            btnEdit.classList.toggle('show', Boolean(isAdminLoggedIn));
+        }
+
+        const grid = document.getElementById('advokasiPicGrid');
+        if (!grid) return;
+
+        const keys = ['imam', 'wildan', 'bagus'];
+        grid.innerHTML = keys.map(key => {
+            const k = KONTAK_WA[key];
+            return `
+                <div class="pic-card">
+                    <div>
+                        <h4>${escapeHtml(k.roleLabel)} • ${escapeHtml(k.nama)}</h4>
+                        <span>${escapeHtml(k.deskripsi)}</span>
+                        <div class="pic-num">${escapeHtml(k.tampil)}</div>
+                    </div>
+                    <div class="pic-btn-row">
+                        <button type="button" class="btn-wa-direct" onclick="hubungiKontak('${key}')">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            Chat WA ${escapeHtml(k.nama)}
+                        </button>
+                        <button type="button" class="btn-num-copy" onclick="salinNomor('${key}')">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Salin Nomor ${escapeHtml(k.nama)}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        syncTujuanSelectLabels();
+    }
+
+    window.bukaModalKontak = function() {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh mengubah nomor kontak Advokasi & Kesehatan.");
+            return;
+        }
+        const wrap = document.getElementById('kontakEditFields');
+        const items = [
+            { key: 'imam', label: 'Kontak Advokat (Advokasi)' },
+            { key: 'wildan', label: 'Kontak Kesehatan 1' },
+            { key: 'bagus', label: 'Kontak Kesehatan 2' }
+        ];
+        wrap.innerHTML = items.map(item => {
+            const k = KONTAK_WA[item.key];
+            return `
+                <div class="kontak-edit-box">
+                    <div class="kontak-edit-label">${item.label}</div>
+                    <input type="text" id="kontakNama_${item.key}" placeholder="Nama kontak" value="${escapeHtml(k.nama)}" required>
+                    <input type="tel" id="kontakNomor_${item.key}" placeholder="Nomor WA (contoh: 082116190104 atau +62 821-1619-0104)" value="${escapeHtml(k.tampil)}" required>
+                </div>
+            `;
+        }).join('');
+        document.getElementById('kontakModal').classList.add('show');
+    };
+
+    window.tutupModalKontak = function(event) {
+        if (event && event.target !== event.currentTarget) return;
+        document.getElementById('kontakModal').classList.remove('show');
+    };
+
+    document.getElementById('kontakEditForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menyimpan perubahan nomor kontak.");
+            return;
+        }
+        let hasInvalid = false;
+        ['imam', 'wildan', 'bagus'].forEach(key => {
+            const namaVal = document.getElementById(`kontakNama_${key}`).value.trim();
+            const rawNum = document.getElementById(`kontakNomor_${key}`).value.trim();
+            const cleanDigits = normalizeWaDigits(rawNum);
+            if (!namaVal || cleanDigits.length < 10) {
+                hasInvalid = true;
+                return;
+            }
+            KONTAK_WA[key].nama = namaVal;
+            KONTAK_WA[key].nomor = cleanDigits;
+            KONTAK_WA[key].tampil = formatNomorTampil(cleanDigits);
+        });
+        if (hasInvalid) {
+            alert("Pastikan nama kontak terisi dan nomor WhatsApp minimal 10 digit.");
+            return;
+        }
+        saveKontakWa();
+        renderKontakAdvokasi();
+        document.getElementById('kontakModal').classList.remove('show');
+    });
+
+    /* ================= KOMPRESI FOTO OTOMATIS ================= */
+    function kompresGambarDataUrl(file, maxWidth = 800, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    let targetW = img.width;
+                    let targetH = img.height;
+                    if (targetW > maxWidth) {
+                        targetH = Math.round((targetH * maxWidth) / targetW);
+                        targetW = maxWidth;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = reject;
+                img.src = e.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    /* ================= BERITA ACARA SLIDE (FOTO SAJA) ================= */
+    const DEFAULT_SLIDE_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+            <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0F172A"/>
+                    <stop offset="100%" stop-color="#881337"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg)"/>
+            <rect x="48" y="48" width="704" height="404" rx="20" fill="none" stroke="#FDA4AF" stroke-opacity="0.35" stroke-width="3"/>
+            <text x="400" y="235" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="800">BERITA ACARA</text>
+            <text x="400" y="280" text-anchor="middle" fill="#FECDD3" font-family="sans-serif" font-size="20" font-weight="600">PUK SPAI FSPMI PT. INDO BHARAT RAYON</text>
+        </svg>
+    `);
+
+    function generateSlideId() {
+        return 'ba-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function normalizeSlideItem(item) {
+        if (typeof item === 'string') {
+            return {
+                id: generateSlideId(),
+                image: item,
+                title: 'Berita Acara PUK SPAI FSPMI PT. Indo Bharat Rayon',
+                chronology: '',
+                views: 0
+            };
+        }
+        return {
+            id: (item && item.id) || generateSlideId(),
+            image: (item && item.image) || DEFAULT_SLIDE_PLACEHOLDER,
+            title: (item && item.title) || 'Berita Acara PUK SPAI FSPMI PT. Indo Bharat Rayon',
+            chronology: (item && item.chronology) || '',
+            views: typeof (item && item.views) === 'number' && item.views >= 0 ? item.views : 0
+        };
+    }
+
+    let viewedBeritaIds = [];
+    try {
+        const parsedViewed = JSON.parse(sessionStorage.getItem('fspmi_ibr_viewed_berita'));
+        if (Array.isArray(parsedViewed)) {
+            viewedBeritaIds = parsedViewed;
+        }
+    } catch (e) {
+        viewedBeritaIds = [];
+    }
+
+    function markBeritaViewed(slide) {
+        if (!slide || !slide.id) return;
+        if (!viewedBeritaIds.includes(slide.id)) {
+            viewedBeritaIds.push(slide.id);
+            slide.views = (typeof slide.views === 'number' ? slide.views : 0) + 1;
+            try {
+                sessionStorage.setItem('fspmi_ibr_viewed_berita', JSON.stringify(viewedBeritaIds));
+            } catch (e) {}
+            saveBeritaSlides();
+        }
+    }
+
+    function isShareableWebUrl(href) {
+        return /^https?:\/\//i.test(String(href || '').trim());
+    }
+
+    function buildBeritaShareLink(slideIndex) {
+        const idx = typeof slideIndex === 'number' ? slideIndex : currentBeritaSlide;
+        const slide = beritaSlides[idx];
+        const rawHref = String(window.location.href || '').split('#')[0];
+        if (!isShareableWebUrl(rawHref)) {
+            return '';
+        }
+        const baseUrl = rawHref.split('?')[0];
+        const params = new URLSearchParams(window.location.search);
+        params.set('berita_slide', String(idx + 1));
+        if (slide && slide.id) {
+            params.set('berita_id', slide.id);
+        }
+        return `${baseUrl}?${params.toString()}#berita-acara-${idx + 1}`;
+    }
+
+    function bukaWhatsAppShareLink(pesan, onIframeFallback) {
+        const waShareUrl = `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+        const isInIframe = window.self !== window.top;
+
+        if (!isInIframe) {
+            const win = window.open(waShareUrl, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                window.location.href = waShareUrl;
+            }
+            return;
+        }
+
+        salinKeClipboard(pesan, () => {
+            if (typeof onIframeFallback === 'function') {
+                onIframeFallback(waUrl);
+            }
+        });
+    }
+
+    window.salinTautanBeritaAcara = function() {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh membagikan tautan Berita Acara.");
+            return;
+        }
+        const slide = beritaSlides[currentBeritaSlide];
+        if (!slide) return;
+        const judul = slide.title || `Berita Acara #${currentBeritaSlide + 1}`;
+        const kronologiSingkat = (slide.chronology || '').trim();
+        const link = buildBeritaShareLink(currentBeritaSlide);
+
+        let pesanWa = `Berita Acara PUK SPAI FSPMI PT. Indo Bharat Rayon\n*${judul}*`;
+        if (kronologiSingkat) {
+            pesanWa += `\n${kronologiSingkat}`;
+        }
+        if (link) {
+            pesanWa += `\n${link}`;
+        }
+
+        bukaWhatsAppShareLink(pesanWa, (waUrl) => {
+            const fb = document.getElementById('beritaShareFeedback');
+            if (fb) {
+                const infoTautan = link
+                    ? `Tautan <strong>${escapeHtml(judul)}</strong> & pesan WA disalin`
+                    : `File lokal terdeteksi (link <code>content://</code> disembunyikan agar tidak rusak di WA). Ringkasan <strong>${escapeHtml(judul)}</strong> disalin ke clipboard`;
+                fb.innerHTML = `${infoTautan}: <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" style="color:#065F46; font-weight:800; text-decoration:underline;">Buka WhatsApp</a>`;
+                fb.classList.add('show');
+            }
+        });
+    };
+
+    let beritaSlides = [normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER)];
+    try {
+        const storedSlides = JSON.parse(localStorage.getItem('fspmi_ibr_berita_slides'));
+        if (Array.isArray(storedSlides) && storedSlides.length > 0) {
+            beritaSlides = storedSlides.map(normalizeSlideItem);
+        }
+    } catch (e) {
+        beritaSlides = [normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER)];
+    }
+    let currentBeritaSlide = 0;
+
+    function saveBeritaSlides() {
+        try {
+            localStorage.setItem('fspmi_ibr_berita_slides', JSON.stringify(beritaSlides));
+        } catch (e) {
+            try {
+                const latestOnly = [beritaSlides[beritaSlides.length - 1] || normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER)];
+                localStorage.setItem('fspmi_ibr_berita_slides', JSON.stringify(latestOnly));
+                beritaSlides = latestOnly;
+                currentBeritaSlide = 0;
+            } catch (e2) {
+                // Tetap berjalan di memori sesi ini tanpa popup error
+            }
+        }
+    }
+
+    window.bukaKronologiTabBaru = function(slideIndex) {
+        const idx = typeof slideIndex === 'number' ? slideIndex : currentBeritaSlide;
+        const slide = beritaSlides[idx];
+        if (!slide) return;
+
+        const safeTitle = escapeHtml(slide.title || `Berita Acara #${idx + 1}`);
+        const safeChronology = slide.chronology && slide.chronology.trim()
+            ? escapeHtml(slide.chronology.trim())
+            : 'Kronologi berita acara belum diisi oleh Admin.';
+        const safeImg = slide.image || DEFAULT_SLIDE_PLACEHOLDER;
+
+        const tabHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${safeTitle} - Kronologi Berita Acara</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background: #F1F5F9; color: #0F172A; padding: 24px 16px; line-height: 1.7; }
+        .wrap { max-width: 780px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
+        .top-bar { background: #0F172A; color: #FFFFFF; padding: 16px 22px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; border-bottom: 4px solid #E11D48; }
+        .photo-box { width: 100%; max-height: 430px; background: #0F172A; overflow: hidden; }
+        .photo-box img { width: 100%; height: 100%; max-height: 430px; object-fit: contain; display: block; }
+        .content { padding: 24px; }
+        .badge { display: inline-block; background: #FFF1F2; color: #BE123C; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
+        h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 14px; color: #0F172A; }
+        .kronologi-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #E11D48; border-radius: 12px; padding: 18px; white-space: pre-line; font-size: 0.96rem; color: #1E293B; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top-bar">PUK SPAI FSPMI PT. INDO BHARAT RAYON • KRONOLOGI BERITA ACARA</div>
+        <div class="photo-box"><img src="${safeImg}" alt="${safeTitle}"></div>
+        <div class="content">
+            <span class="badge">Slide ${idx + 1} dari ${beritaSlides.length}</span>
+            <h1>${safeTitle}</h1>
+            <div class="kronologi-box">${safeChronology}</div>
+        </div>
+    </div>
+</body>
+</html>`;
+
+        markBeritaViewed(slide);
+        renderBeritaSlide();
+
+        const blob = new Blob([tabHtml], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const newTab = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+
+        if (!newTab) {
+            const linkEl = document.createElement('a');
+            linkEl.href = blobUrl;
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+            document.body.appendChild(linkEl);
+            linkEl.click();
+            document.body.removeChild(linkEl);
+        }
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 25000);
+    };
+
+    window.bukaModalKronologi = function() {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh membuat atau mengubah kronologi Berita Acara.");
+            return;
+        }
+        const currentSlide = beritaSlides[currentBeritaSlide] || normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER);
+        document.getElementById('kronologiModalTitle').textContent = `Kronologi Slide ${currentBeritaSlide + 1}`;
+        document.getElementById('kronologiJudulInput').value = currentSlide.title || '';
+        document.getElementById('kronologiIsiInput').value = currentSlide.chronology || '';
+        document.getElementById('kronologiModal').classList.add('show');
+    };
+
+    window.tutupModalKronologi = function(event) {
+        if (event && event.target !== event.currentTarget) return;
+        document.getElementById('kronologiModal').classList.remove('show');
+    };
+
+    document.getElementById('kronologiForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menyimpan kronologi Berita Acara.");
+            return;
+        }
+        const titleVal = document.getElementById('kronologiJudulInput').value.trim();
+        const isiVal = document.getElementById('kronologiIsiInput').value.trim();
+        if (!beritaSlides[currentBeritaSlide]) {
+            beritaSlides[currentBeritaSlide] = normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER);
+        }
+        beritaSlides[currentBeritaSlide].title = titleVal;
+        beritaSlides[currentBeritaSlide].chronology = isiVal;
+        saveBeritaSlides();
+        document.getElementById('kronologiModal').classList.remove('show');
+        alert(`Kronologi untuk Slide ${currentBeritaSlide + 1} berhasil disimpan.`);
+    });
+
+    function renderBeritaSlide() {
+        if (currentBeritaSlide >= beritaSlides.length) {
+            currentBeritaSlide = 0;
+        }
+        if (currentBeritaSlide < 0) {
+            currentBeritaSlide = beritaSlides.length - 1;
+        }
+
+        const imgEl = document.getElementById('beritaSlideImg');
+        const counterEl = document.getElementById('beritaSlideCounter');
+        const dotsEl = document.getElementById('beritaSlideDots');
+        const viewsEl = document.getElementById('beritaViewsCount');
+        const shareBtn = document.getElementById('btnShareBeritaAdmin');
+        const activeSlide = beritaSlides[currentBeritaSlide];
+
+        imgEl.src = activeSlide.image;
+        imgEl.alt = activeSlide.title || `Slide Berita Acara ${currentBeritaSlide + 1}`;
+        imgEl.title = "Klik untuk melihat & membuka kronologi berita acara";
+        imgEl.onclick = () => window.bukaKronologiTabBaru(currentBeritaSlide);
+        counterEl.textContent = `${currentBeritaSlide + 1} / ${beritaSlides.length}`;
+
+        if (viewsEl) {
+            const totalViews = typeof activeSlide.views === 'number' ? activeSlide.views : 0;
+            viewsEl.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>${totalViews} orang melihat</span>`;
+        }
+
+        if (shareBtn) {
+            shareBtn.classList.toggle('show', Boolean(isAdminLoggedIn));
+        }
+
+        dotsEl.innerHTML = '';
+        beritaSlides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'slide-dot' + (idx === currentBeritaSlide ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+            dot.onclick = () => {
+                currentBeritaSlide = idx;
+                renderBeritaSlide();
+            };
+            dotsEl.appendChild(dot);
+        });
+    }
+
+    window.prevBeritaSlide = function() {
+        currentBeritaSlide = (currentBeritaSlide - 1 + beritaSlides.length) % beritaSlides.length;
+        renderBeritaSlide();
+    };
+
+    window.nextBeritaSlide = function() {
+        currentBeritaSlide = (currentBeritaSlide + 1) % beritaSlides.length;
+        renderBeritaSlide();
+    };
+
+    window.tambahSlideBerita = async function(event) {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menambah foto slide Berita Acara.");
+            event.target.value = '';
+            return;
+        }
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            alert("Pilih file gambar yang valid.");
+            event.target.value = '';
+            return;
+        }
+        try {
+            const compressedUrl = await kompresGambarDataUrl(file, 760, 0.7);
+            beritaSlides.push({
+                id: generateSlideId(),
+                image: compressedUrl,
+                title: `Berita Acara #${beritaSlides.length + 1}`,
+                chronology: '',
+                views: 0
+            });
+            currentBeritaSlide = beritaSlides.length - 1;
+            saveBeritaSlides();
+            renderBeritaSlide();
+        } catch (err) {
+            alert("Gagal memproses foto slide.");
+        }
+        event.target.value = '';
+    };
+
+    window.hapusSlideBeritaAktif = function() {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menghapus foto slide Berita Acara.");
+            return;
+        }
+        if (beritaSlides.length <= 1) {
+            beritaSlides = [normalizeSlideItem(DEFAULT_SLIDE_PLACEHOLDER)];
+            currentBeritaSlide = 0;
+            saveBeritaSlides();
+            renderBeritaSlide();
+            return;
+        }
+        beritaSlides.splice(currentBeritaSlide, 1);
+        if (currentBeritaSlide >= beritaSlides.length) {
+            currentBeritaSlide = 0;
+        }
+        saveBeritaSlides();
+        renderBeritaSlide();
+    };
+
+    /* ================= STRUKTUR ORGANISASI (EDITABLE KHUSUS ADMIN) ================= */
+    const DEFAULT_STRUKTUR = {
+        core: [
+            { id: 'ketua', position: 'Ketua', person: 'Emis Sutisna' },
+            { id: 'sekretaris', position: 'Sekretaris', person: 'M. Albaqir' },
+            { id: 'bendahara', position: 'Bendahara', person: 'Deden Hanafi' }
+        ],
+        bidang: [
+            { id: 'organisasi', name: 'Bid. Organisasi', people: 'Payumi & Syaripudin' },
+            { id: 'pendidikan', name: 'Bid. Pendidikan', people: 'Aep & Nabil' },
+            { id: 'hukum', name: 'Bid. Hukum & Pembelaan', people: 'Saepudin & Wildan' },
+            { id: 'pkb', name: 'Bid. PKB & Pengupahan', people: 'Agus & Digdo' },
+            { id: 'k3', name: 'Bid. K3', people: 'Jemi & Heryadi' },
+            { id: 'infokom', name: 'Bid. Infokom & Aksi', people: 'Imron & Imam' }
+        ]
+    };
+
+    function loadStrukturData() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem('fspmi_ibr_struktur'));
+            if (parsed && Array.isArray(parsed.core) && Array.isArray(parsed.bidang)) {
+                return {
+                    core: parsed.core.length ? parsed.core : DEFAULT_STRUKTUR.core.map(x => ({ ...x })),
+                    bidang: parsed.bidang.length ? parsed.bidang : DEFAULT_STRUKTUR.bidang.map(x => ({ ...x }))
+                };
+            }
+        } catch (e) {}
+        return {
+            core: DEFAULT_STRUKTUR.core.map(x => ({ ...x })),
+            bidang: DEFAULT_STRUKTUR.bidang.map(x => ({ ...x }))
+        };
+    }
+
+    let strukturData = loadStrukturData();
+
+    function saveStrukturData() {
+        try {
+            localStorage.setItem('fspmi_ibr_struktur', JSON.stringify(strukturData));
+        } catch (e) {}
+    }
+
+    function renderStrukturOrganisasi() {
+        const coreGrid = document.getElementById('orgCoreGrid');
+        const bidangGrid = document.getElementById('orgBidangGrid');
+        const btnEdit = document.getElementById('btnEditStruktur');
+
+        if (btnEdit) {
+            btnEdit.classList.toggle('show', Boolean(isAdminLoggedIn));
+        }
+
+        if (coreGrid) {
+            coreGrid.innerHTML = strukturData.core.map(item => `
+                <div class="org-core-card">
+                    <div class="org-core-position">${escapeHtml(item.position)}</div>
+                    <div class="org-core-person">${escapeHtml(item.person)}</div>
+                </div>
+            `).join('');
+        }
+
+        if (bidangGrid) {
+            bidangGrid.innerHTML = strukturData.bidang.map(item => `
+                <div class="org-bidang-card">
+                    <div class="org-bidang-name">${escapeHtml(item.name)}</div>
+                    <div class="org-bidang-people">${escapeHtml(item.people)}</div>
+                </div>
+            `).join('');
+        }
+    }
+
+    window.bukaModalStruktur = function() {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh mengedit nama pengurus di Struktur Organisasi.");
+            return;
+        }
+        const fieldsWrap = document.getElementById('strukturEditFields');
+        let html = '';
+
+        strukturData.core.forEach((item, idx) => {
+            html += `
+                <div class="org-edit-item">
+                    <label class="form-label" for="coreInput_${idx}">${escapeHtml(item.position)}</label>
+                    <input type="text" id="coreInput_${idx}" data-type="core" data-index="${idx}" value="${escapeHtml(item.person)}" required>
+                </div>
+            `;
+        });
+
+        strukturData.bidang.forEach((item, idx) => {
+            html += `
+                <div class="org-edit-item">
+                    <label class="form-label" for="bidangInput_${idx}">${escapeHtml(item.name)}</label>
+                    <input type="text" id="bidangInput_${idx}" data-type="bidang" data-index="${idx}" value="${escapeHtml(item.people)}" required>
+                </div>
+            `;
+        });
+
+        fieldsWrap.innerHTML = html;
+        document.getElementById('strukturModal').classList.add('show');
+    };
+
+    window.tutupModalStruktur = function(event) {
+        if (event && event.target !== event.currentTarget) return;
+        document.getElementById('strukturModal').classList.remove('show');
+    };
+
+    document.getElementById('strukturEditForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menyimpan perubahan Struktur Organisasi.");
+            return;
+        }
+        const inputs = document.querySelectorAll('#strukturEditFields input');
+        inputs.forEach(inp => {
+            const type = inp.getAttribute('data-type');
+            const idx = Number(inp.getAttribute('data-index'));
+            const val = inp.value.trim();
+            if (!val) return;
+            if (type === 'core' && strukturData.core[idx]) {
+                strukturData.core[idx].person = val;
+            } else if (type === 'bidang' && strukturData.bidang[idx]) {
+                strukturData.bidang[idx].people = val;
+            }
+        });
+        saveStrukturData();
+        renderStrukturOrganisasi();
+        document.getElementById('strukturModal').classList.remove('show');
+    });
+
+    /* ================= LOGIN KHUSUS ADMIN ================= */
+    const ADMIN_CREDENTIALS = {
+        username: "admin",
+        password: "fspmi2026"
+    };
+
+    let isAdminLoggedIn = sessionStorage.getItem('fspmi_ibr_admin_auth') === 'true';
+
+    function updateAdminUI() {
+        const btnAdmin = document.getElementById('btnAdminToggle');
+        const badgeKomando = document.getElementById('statusKomandoBadge');
+        const slideAdminControls = document.getElementById('slideAdminControls');
+
+        if (isAdminLoggedIn) {
+            btnAdmin.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout Admin`;
+            badgeKomando.classList.add('badge-admin-active');
+            badgeKomando.innerHTML = `<span class="pulse-dot"></span> Mode Admin Aktif`;
+            slideAdminControls.classList.add('show');
+        } else {
+            btnAdmin.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Login Admin`;
+            badgeKomando.classList.remove('badge-admin-active');
+            badgeKomando.innerHTML = `<span class="pulse-dot"></span> Satu Komando`;
+            slideAdminControls.classList.remove('show');
+        }
+        renderPosts();
+        renderStrukturOrganisasi();
+        renderKontakAdvokasi();
+    }
+
+    window.handleAdminButton = function() {
+        if (isAdminLoggedIn) {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('fspmi_ibr_admin_auth');
+            updateAdminUI();
+            return;
+        }
+        document.getElementById('adminError').classList.remove('show');
+        document.getElementById('adminLoginForm').reset();
+        document.getElementById('adminModal').classList.add('show');
+    };
+
+    window.tutupModalAdmin = function(event) {
+        if (event && event.target !== event.currentTarget) return;
+        document.getElementById('adminModal').classList.remove('show');
+    };
+
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPass').value;
+
+        if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+            isAdminLoggedIn = true;
+            sessionStorage.setItem('fspmi_ibr_admin_auth', 'true');
+            document.getElementById('adminModal').classList.remove('show');
+            updateAdminUI();
+        } else {
+            document.getElementById('adminError').classList.add('show');
+        }
+    });
+
+    function tampilkanFeedback(teks, targetBoxId = 'waFeedbackBox') {
+        const box = document.getElementById(targetBoxId);
+        if (!box) return;
+        box.innerHTML = teks;
+        box.classList.add('show');
+    }
+
+    function salinKeClipboard(teks, onSuccess) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(teks).then(() => {
+                if (onSuccess) onSuccess();
+            }).catch(() => {
+                fallbackCopy(teks, onSuccess);
+            });
+        } else {
+            fallbackCopy(teks, onSuccess);
+        }
+    }
+
+    function fallbackCopy(teks, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = teks;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            if (onSuccess) onSuccess();
+        } catch (e) {
+            prompt("Salin teks berikut:", teks);
+        }
+        document.body.removeChild(ta);
+    }
+
+    function jalankanLinkWA(kontakKey, pesan, targetBoxId = 'waFeedbackBox') {
+        const kontak = KONTAK_WA[kontakKey] || KONTAK_WA.imam;
+        const url = `https://wa.me/${kontak.nomor}?text=${encodeURIComponent(pesan)}`;
+        const isInIframe = window.self !== window.top;
+
+        if (!isInIframe) {
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                window.location.href = url;
+            }
+            return;
+        }
+
+        salinKeClipboard(`Tujuan: ${kontak.nama} (${kontak.tampil})
+
+${pesan}`, () => {
+            tampilkanFeedback(
+                `Preview memblokir buka WhatsApp otomatis. Kontak <strong>${kontak.nama}</strong> (<strong>${kontak.tampil}</strong>) dan teks pesan sudah disalin — buka WhatsApp lalu tempel.`,
+                targetBoxId
+            );
+        });
+    }
+
+    window.hubungiKontak = function(kontakKey) {
+        if (kontakKey === 'wildan' || kontakKey === 'bagus') {
+            const p = KONTAK_WA[kontakKey];
+            jalankanLinkWA(
+                kontakKey,
+                `Salam Satu Komando, izin menghubungi layanan Kesehatan PUK SPAI FSPMI PT. Indo Bharat Rayon (${p.nama}).`
+            );
+        } else {
+            jalankanLinkWA(
+                'imam',
+                "Salam Satu Komando, izin konsultasi advokasi anggota PUK SPAI FSPMI PT. Indo Bharat Rayon."
+            );
+        }
+    };
+
+    window.salinNomor = function(kontakKey) {
+        const kontak = KONTAK_WA[kontakKey] || KONTAK_WA.imam;
+        salinKeClipboard(kontak.tampil, () => {
+            tampilkanFeedback(`Nomor WA <strong>${kontak.nama}</strong> (<strong>${kontak.tampil}</strong>) berhasil disalin.`);
+        });
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const splash = document.getElementById('splash-screen');
+        setTimeout(() => {
+            splash.classList.add('hide');
+        }, 2900);
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const targetId = params.get('berita_id');
+            const targetSlide = parseInt(params.get('berita_slide'), 10);
+            if (targetId) {
+                const foundIdx = beritaSlides.findIndex(s => s.id === targetId);
+                if (foundIdx !== -1) {
+                    currentBeritaSlide = foundIdx;
+                }
+            } else if (!Number.isNaN(targetSlide) && targetSlide >= 1 && targetSlide <= beritaSlides.length) {
+                currentBeritaSlide = targetSlide - 1;
+            }
+            if (targetId || (!Number.isNaN(targetSlide) && targetSlide >= 1 && targetSlide <= beritaSlides.length)) {
+                markBeritaViewed(beritaSlides[currentBeritaSlide]);
+            }
+        } catch (e) {}
+
+        renderBeritaSlide();
+        renderStrukturOrganisasi();
+        renderKontakAdvokasi();
+        updateAdminUI();
+    });
+
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('mainHeader');
+
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY <= 40) {
+            mainHeader.classList.remove('header-hidden');
+        } else if (currentScrollY > lastScrollY + 6) {
+            mainHeader.classList.add('header-hidden');
+        } else if (currentScrollY < lastScrollY - 6) {
+            mainHeader.classList.remove('header-hidden');
+        }
+        lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    let posts = JSON.parse(localStorage.getItem('fspmi_ibr_posts')) || [];
+    let tickets = JSON.parse(localStorage.getItem('fspmi_ibr_tickets')) || [];
+    let registrations = JSON.parse(localStorage.getItem('fspmi_ibr_registrations')) || [];
+    let currentFilter = 'Semua';
+    let selectedPhotoDataUrl = null;
+
+    const postsContainer = document.getElementById('postsContainer');
+    const postForm = document.getElementById('postForm');
+    const categoryItems = document.querySelectorAll('#categoryFilter li');
+    const forumSection = document.getElementById('forumSection');
+    const advokasiSection = document.getElementById('advokasiSection');
+    const pendaftaranSection = document.getElementById('pendaftaranSection');
+    const strukturSection = document.getElementById('strukturSection');
+    const ticketsContainer = document.getElementById('ticketsContainer');
+    const registrationsContainer = document.getElementById('registrationsContainer');
+
+    function sembunyikanSemuaPanelKhusus() {
+        advokasiSection.classList.remove('active');
+        pendaftaranSection.classList.remove('active');
+        strukturSection.classList.remove('active');
+        forumSection.style.display = 'none';
+    }
+
+    /* ================= UPLOAD FOTO POSTINGAN ================= */
+    window.handlePhotoUpload = async function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert("Pilih file gambar yang valid (JPG, PNG, WEBP).");
+            event.target.value = '';
+            return;
+        }
+
+        try {
+            selectedPhotoDataUrl = await kompresGambarDataUrl(file, 900, 0.75);
+            document.getElementById('postPhotoPreviewImg').src = selectedPhotoDataUrl;
+            document.getElementById('postPhotoPreviewWrap').classList.add('show');
+            document.getElementById('postPhotoLabel').textContent = file.name;
+            document.getElementById('btnRemovePhoto').style.display = 'inline-flex';
+        } catch (err) {
+            alert("Gagal memuat gambar.");
+            event.target.value = '';
+        }
+    };
+
+    window.clearSelectedPhoto = function() {
+        selectedPhotoDataUrl = null;
+        document.getElementById('postPhotoInput').value = '';
+        document.getElementById('postPhotoPreviewImg').src = '';
+        document.getElementById('postPhotoPreviewWrap').classList.remove('show');
+        document.getElementById('postPhotoLabel').textContent = 'JPG, PNG, WEBP (Otomatis dikompres)';
+        document.getElementById('btnRemovePhoto').style.display = 'none';
+    };
+
+    window.openStruktur = function() {
+        categoryItems.forEach(i => i.classList.remove('active'));
+        document.querySelector('[data-cat="STRUKTUR"]').classList.add('active');
+        sembunyikanSemuaPanelKhusus();
+        strukturSection.classList.add('active');
+        mainHeader.classList.remove('header-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openPendaftaran = function() {
+        categoryItems.forEach(i => i.classList.remove('active'));
+        document.querySelector('[data-cat="PENDAFTARAN"]').classList.add('active');
+        sembunyikanSemuaPanelKhusus();
+        pendaftaranSection.classList.add('active');
+        renderRegistrations();
+        mainHeader.classList.remove('header-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openAdvokasi = function() {
+        categoryItems.forEach(i => i.classList.remove('active'));
+        document.querySelector('[data-cat="ADVOKASI"]').classList.add('active');
+        sembunyikanSemuaPanelKhusus();
+        advokasiSection.classList.add('active');
+        renderTickets();
+        mainHeader.classList.remove('header-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    /* ================= LOGIKA PENDAFTARAN ANGGOTA BARU ================= */
+    function bangunPesanPendaftaran(regIdOptional) {
+        const nama = document.getElementById('regNama').value.trim();
+        const nik = document.getElementById('regNik').value.trim();
+        const dept = document.getElementById('regDept').value.trim();
+        const status = document.getElementById('regStatus').value;
+        const wa = document.getElementById('regWa').value.trim();
+        const masuk = document.getElementById('regMasuk').value.trim() || "-";
+        const catatan = document.getElementById('regCatatan').value.trim() || "-";
+        const regLine = regIdOptional ? `• *No. Registrasi:* ${regIdOptional}
+` : "";
+
+        return `*PENDAFTARAN ANGGOTA BARU PUK SPAI FSPMI PT. INDO BHARAT RAYON*
+
+` +
+               regLine +
+               `• *Nama Lengkap:* ${nama}
+` +
+               `• *NIK / No. Karyawan:* ${nik}
+` +
+               `• *Departemen / Shift:* ${dept}
+` +
+               `• *Status Kerja:* ${status}
+` +
+               `• *No. WhatsApp:* ${wa}
+` +
+               `• *Tahun Masuk:* ${masuk}
+` +
+               `• *Alamat / Catatan:* ${catatan}
+
+` +
+               `_Saya menyatakan bersedia menjadi anggota FSPMI dan mematuhi AD/ART organisasi. Salam Satu Komando!_`;
+    }
+
+    function validasiFormPendaftaran() {
+        const nama = document.getElementById('regNama').value.trim();
+        const nik = document.getElementById('regNik').value.trim();
+        const dept = document.getElementById('regDept').value.trim();
+        const status = document.getElementById('regStatus').value;
+        const wa = document.getElementById('regWa').value.trim();
+        const setuju = document.getElementById('regSetuju').checked;
+
+        if (!nama || !nik || !dept || !status || !wa) {
+            alert("Mohon lengkapi Nama, NIK, Departemen, Status Kerja, dan Nomor WhatsApp terlebih dahulu.");
+            return false;
+        }
+        if (!setuju) {
+            alert("Silakan centang pernyataan kesediaan bergabung dengan FSPMI.");
+            return false;
+        }
+        return true;
+    }
+
+    document.getElementById('pendaftaranForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!validasiFormPendaftaran()) return;
+
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                        ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+        const regData = {
+            id: 'REG-' + Math.floor(1000 + Math.random() * 9000),
+            nama: document.getElementById('regNama').value.trim(),
+            nik: document.getElementById('regNik').value.trim(),
+            dept: document.getElementById('regDept').value.trim(),
+            statusKerja: document.getElementById('regStatus').value,
+            wa: document.getElementById('regWa').value.trim(),
+            masuk: document.getElementById('regMasuk').value.trim() || "-",
+            catatan: document.getElementById('regCatatan').value.trim() || "-",
+            time: timeStr,
+            status: 'Tercatat • Menunggu Verifikasi KTA'
+        };
+
+        registrations.unshift(regData);
+        localStorage.setItem('fspmi_ibr_registrations', JSON.stringify(registrations));
+        renderRegistrations();
+        tampilkanFeedback(
+            `Pendaftaran atas nama <strong>${escapeHtml(regData.nama)}</strong> berhasil disimpan dengan Nomor Registrasi <strong>#${regData.id}</strong>.`,
+            'regFeedbackBox'
+        );
+        this.reset();
+    });
+
+    window.kirimPendaftaranWA = function() {
+        if (!validasiFormPendaftaran()) return;
+        const pesan = bangunPesanPendaftaran();
+        jalankanLinkWA('bakir', pesan, 'regFeedbackBox');
+    };
+
+    window.salinPendaftaran = function() {
+        if (!validasiFormPendaftaran()) return;
+        const kontak = KONTAK_WA.bakir;
+        const teksLengkap = `Tujuan WA: ${kontak.nama} (${kontak.tampil})
+
+` + bangunPesanPendaftaran();
+        salinKeClipboard(teksLengkap, () => {
+            tampilkanFeedback(
+                `Data pendaftaran disalin. Silakan tempel ke WhatsApp <strong>${kontak.nama}</strong> (<strong>${kontak.tampil}</strong>).`,
+                'regFeedbackBox'
+            );
+        });
+    };
+
+    function renderRegistrations() {
+        registrationsContainer.innerHTML = '';
+        if (registrations.length === 0) return;
+
+        registrationsContainer.innerHTML = `<div class="card-header-title" style="font-size:0.95rem; margin-bottom:10px;">Bukti Pendaftaran Anggota Tersimpan</div>`;
+        registrations.forEach(r => {
+            const el = document.createElement('div');
+            el.className = 'reg-card';
+            el.style.marginBottom = '10px';
+            el.innerHTML = `
+                <div class="ticket-header">
+                    <span class="reg-id">#${r.id} • ${escapeHtml(r.nama)} (NIK: ${escapeHtml(r.nik)})</span>
+                    <span class="ticket-status">${r.status}</span>
+                </div>
+                <div style="font-size:0.82rem; color:#475569; margin-bottom:4px;">
+                    Dept: <b>${escapeHtml(r.dept)}</b> • Status: <b>${escapeHtml(r.statusKerja)}</b> • WA: ${escapeHtml(r.wa)}
+                </div>
+                <div style="font-size:0.78rem; color:#64748B;">Waktu Daftar: ${r.time}</div>
+            `;
+            registrationsContainer.appendChild(el);
+        });
+    }
+
+    /* ================= LOGIKA ADVOKASI & KESEHATAN ================= */
+    window.toggleAnonim = function() {
+        const isAnon = document.getElementById('isAnonim').checked;
+        const namaInput = document.getElementById('advNama');
+        const deptInput = document.getElementById('advDept');
+        if (isAnon) {
+            namaInput.value = "Anggota Anonim";
+            namaInput.disabled = true;
+            deptInput.placeholder = "Departemen (Opsional)";
+            deptInput.required = false;
+        } else {
+            namaInput.value = "";
+            namaInput.disabled = false;
+            deptInput.placeholder = "Departemen / Bagian / Shift";
+            deptInput.required = true;
+        }
+    };
+
+    function pilihTujuanKontak() {
+        const tujuanSelect = document.getElementById('advTujuanWa').value;
+        if (tujuanSelect === 'imam' || tujuanSelect === 'wildan' || tujuanSelect === 'bagus') {
+            return tujuanSelect;
+        }
+        const kategori = (document.getElementById('advKategori').value || '').toLowerCase();
+        if (kategori.includes('kesehatan')) {
+            return 'wildan';
+        }
+        return 'imam';
+    }
+
+    function bangunPesanLaporan() {
+        const isAnon = document.getElementById('isAnonim').checked;
+        const nama = isAnon ? "Anggota Anonim" : (document.getElementById('advNama').value.trim() || "Belum diisi");
+        const dept = document.getElementById('advDept').value.trim() || "-";
+        const kategori = document.getElementById('advKategori').value || "Konsultasi Umum";
+        const tujuanKey = pilihTujuanKontak();
+        const tujuanLabel = KONTAK_WA[tujuanKey].nama;
+        const kronologi = document.getElementById('advKronologi').value.trim();
+
+        return `*LAYANAN ADVOKASI & KESEHATAN PUK SPAI FSPMI PT. INDO BHARAT RAYON*
+
+` +
+               `• *Pelapor:* ${nama}
+` +
+               `• *Dept/Shift:* ${dept}
+` +
+               `• *Kategori:* ${kategori}
+` +
+               `• *Tujuan Pengurus:* ${tujuanLabel}
+` +
+               `• *Uraian:*
+${kronologi}`;
+    }
+
+    document.getElementById('advokasiForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const isAnon = document.getElementById('isAnonim').checked;
+        const nama = isAnon ? "Anggota Anonim" : document.getElementById('advNama').value.trim();
+        const dept = document.getElementById('advDept').value.trim() || "-";
+        const kategori = document.getElementById('advKategori').value;
+        const tujuanKey = pilihTujuanKontak();
+        const tujuanLabel = KONTAK_WA[tujuanKey].nama;
+        const kronologi = document.getElementById('advKronologi').value.trim();
+
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                        ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+        const ticket = {
+            id: 'ADV-' + Math.floor(1000 + Math.random() * 9000),
+            nama,
+            dept,
+            kategori,
+            urgensi: tujuanLabel,
+            kronologi,
+            time: timeStr,
+            status: 'Tercatat • Menunggu Respon Pengurus'
+        };
+
+        tickets.unshift(ticket);
+        localStorage.setItem('fspmi_ibr_tickets', JSON.stringify(tickets));
+        renderTickets();
+        this.reset();
+        document.getElementById('advNama').disabled = false;
+        alert('Pengaduan berhasil dicatat dengan Nomor Tiket: ' + ticket.id);
+    });
+
+    window.kirimKeWhatsApp = function() {
+        const kronologi = document.getElementById('advKronologi').value.trim();
+        if (!kronologi) {
+            alert("Mohon isi kronologi atau keluhan terlebih dahulu sebelum mengirim ke WhatsApp.");
+            return;
+        }
+        const tujuanKey = pilihTujuanKontak();
+        const pesan = bangunPesanLaporan();
+        jalankanLinkWA(tujuanKey, pesan);
+    };
+
+    window.salinPesanLaporan = function() {
+        const kronologi = document.getElementById('advKronologi').value.trim();
+        if (!kronologi) {
+            alert("Mohon isi kronologi atau keluhan terlebih dahulu.");
+            return;
+        }
+        const tujuanKey = pilihTujuanKontak();
+        const kontak = KONTAK_WA[tujuanKey];
+        const teksLengkap = `Tujuan WA: ${kontak.nama} (${kontak.tampil})
+
+` + bangunPesanLaporan();
+
+        salinKeClipboard(teksLengkap, () => {
+            tampilkanFeedback(`Teks laporan disalin untuk <strong>${kontak.nama}</strong> (<strong>${kontak.tampil}</strong>).`);
+        });
+    };
+
+    function renderTickets() {
+        ticketsContainer.innerHTML = '';
+        if (tickets.length === 0) return;
+
+        ticketsContainer.innerHTML = `<div class="card-header-title" style="font-size:0.95rem; margin-bottom:10px;">Riwayat Tiket Pengaduan Anda</div>`;
+        tickets.forEach(t => {
+            const el = document.createElement('div');
+            el.className = 'ticket-card';
+            el.style.marginBottom = '10px';
+            el.innerHTML = `
+                <div class="ticket-header">
+                    <span class="ticket-id">#${t.id} • ${escapeHtml(t.kategori)}</span>
+                    <span class="ticket-status">${t.status}</span>
+                </div>
+                <div style="font-size:0.8rem; color:#64748B; margin-bottom:6px;">
+                    Pelapor: <b>${escapeHtml(t.nama)}</b> (${escapeHtml(t.dept)}) • ${escapeHtml(t.urgensi)} • ${t.time}
+                </div>
+                <div style="font-size:0.88rem; color:#1E293B; white-space:pre-line;">${escapeHtml(t.kronologi)}</div>
+            `;
+            ticketsContainer.appendChild(el);
+        });
+    }
+
+    /* ================= LOGIKA FORUM DISKUSI ================= */
+    function savePosts() {
+        try {
+            localStorage.setItem('fspmi_ibr_posts', JSON.stringify(posts));
+        } catch (err) {
+            // Tetap berjalan di memori sesi ini
+        }
+    }
+
+    window.deletePostByAdmin = function(id) {
+        if (!isAdminLoggedIn) {
+            alert("Hanya Admin yang boleh menghapus postingan.");
+            return;
+        }
+        if (confirm("Yakin ingin menghapus postingan ini?")) {
+            posts = posts.filter(p => p.id !== id);
+            savePosts();
+            renderPosts();
+        }
+    };
+
+    function renderPosts() {
+        postsContainer.innerHTML = '';
+
+        const filteredPosts = currentFilter === 'Semua'
+            ? posts
+            : posts.filter(p => p.category === currentFilter);
+
+        if (filteredPosts.length === 0) {
+            postsContainer.innerHTML = `
+                <div class="card-modern empty-state">
+                    Belum ada diskusi di kanal <strong>${currentFilter}</strong>. Jadilah anggota pertama yang memulai diskusi.
+                </div>`;
+            return;
+        }
+
+        filteredPosts.forEach(post => {
+            const initial = post.author.charAt(0).toUpperCase();
+            const commentsHtml = post.comments.map(c => `
+                <div class="comment-item">
+                    <span class="comment-author">${escapeHtml(c.author)}:</span>
+                    <span>${escapeHtml(c.text)}</span>
+                </div>
+            `).join('');
+
+            const deleteBtnHtml = isAdminLoggedIn
+                ? `<button type="button" class="btn-delete-post" onclick="deletePostByAdmin(${post.id})">Hapus</button>`
+                : '';
+
+            const photoHtml = post.photo
+                ? `<img src="${post.photo}" class="post-photo-img" alt="Foto postingan ${escapeHtml(post.title)}">`
+                : '';
+
+            const postEl = document.createElement('article');
+            postEl.className = 'post-card';
+            postEl.innerHTML = `
+                <div class="post-header">
+                    <div class="author-info">
+                        <div class="avatar">${initial}</div>
+                        <div class="author-meta">
+                            <h4>${escapeHtml(post.author)}</h4>
+                            <span>${post.time}</span>
+                        </div>
+                    </div>
+                    <div class="post-header-right">
+                        <span class="badge-category">${escapeHtml(post.category)}</span>
+                        ${deleteBtnHtml}
+                    </div>
+                </div>
+                <h3 class="post-title">${escapeHtml(post.title)}</h3>
+                <div class="post-body">${escapeHtml(post.content)}</div>
+                ${photoHtml}
+                <div class="post-actions">
+                    <button type="button" class="action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                        Dukung (${post.likes})
+                    </button>
+                    <span class="meta-count">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        ${post.comments.length} Tanggapan
+                    </span>
+                </div>
+                <div class="comments-section">
+                    <div class="comments-list">${commentsHtml}</div>
+                    <form class="comment-form" onsubmit="addComment(event, ${post.id})">
+                        <input type="text" placeholder="Nama..." style="max-width: 140px;" required>
+                        <input type="text" placeholder="Tulis tanggapan..." required>
+                        <button type="submit" class="btn-primary btn-small">Balas</button>
+                    </form>
+                </div>
+            `;
+            postsContainer.appendChild(postEl);
+        });
+    }
+
+    postForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const author = document.getElementById('authorName').value.trim();
+        const category = document.getElementById('postCategory').value;
+        const title = document.getElementById('postTitle').value.trim();
+        const content = document.getElementById('postContent').value.trim();
+
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) +
+                        ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+        const newPost = {
+            id: Date.now(),
+            author,
+            category,
+            title,
+            content,
+            photo: selectedPhotoDataUrl || null,
+            time: timeStr,
+            likes: 1,
+            liked: true,
+            comments: []
+        };
+
+        posts.unshift(newPost);
+        savePosts();
+        renderPosts();
+        postForm.reset();
+        clearSelectedPhoto();
+    });
+
+    window.toggleLike = function(id) {
+        const post = posts.find(p => p.id === id);
+        if (post) {
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            savePosts();
+            renderPosts();
+        }
+    };
+
+    window.addComment = function(e, postId) {
+        e.preventDefault();
+        const inputs = e.target.querySelectorAll('input');
+        const cAuthor = inputs[0].value.trim();
+        const cText = inputs[1].value.trim();
+
+        const post = posts.find(p => p.id === postId);
+        if (post && cAuthor && cText) {
+            post.comments.push({ author: cAuthor, text: cText });
+            savePosts();
+            renderPosts();
+        }
+    };
+
+    categoryItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const selectedCat = item.getAttribute('data-cat');
+            if (selectedCat === 'STRUKTUR') {
+                openStruktur();
+                return;
+            }
+            if (selectedCat === 'PENDAFTARAN') {
+                openPendaftaran();
+                return;
+            }
+            if (selectedCat === 'ADVOKASI') {
+                openAdvokasi();
+                return;
+            }
+            categoryItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            sembunyikanSemuaPanelKhusus();
+            forumSection.style.display = 'flex';
+            currentFilter = selectedCat;
+            renderPosts();
+        });
+    });
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    renderPosts();
+</script>
+
+</body>
+</html>
